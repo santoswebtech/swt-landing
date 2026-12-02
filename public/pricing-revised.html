@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing | Santos Web Technologies</title>
+<style>
+/* ===== STYLE TOKENS: change these to match your site ===== */
+:root{
+  --bg:#f6f7f9;
+  --surface:#ffffff;
+  --text:#1c2430;
+  --muted:#5b6675;
+  --line:#dde2e8;
+  --accent:#0f6e75;
+  --accent-text:#ffffff;
+  --accent-soft:#e3f1f2;
+  --radius:10px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12171e;--surface:#1a212b;--text:#eef1f5;--muted:#a3adba;
+    --line:#2b3441;--accent:#4fc0c8;--accent-text:#0b1418;--accent-soft:#17323a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.02em;max-width:18ch}
+h2{font-size:1.6rem;letter-spacing:-.01em}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.muted{color:var(--muted)}
+
+/* hero */
+.hero{padding:72px 0 24px}
+
+/* plans */
+.plans{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+.plan .for{color:var(--muted);min-height:3.2em;margin-bottom:16px}
+.price{display:flex;flex-direction:column;gap:2px;padding:14px 0;margin-bottom:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price .setup{font-size:2rem;font-weight:700;letter-spacing:-.02em}
+.price .setup small,.price .monthly small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.price .monthly{font-size:1.1rem;font-weight:600}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.plan li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--line)}
+.plan li:last-child{border-bottom:0}
+.plan li::before{content:"";position:absolute;left:3px;top:.95em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.btn{display:inline-block;text-align:center;background:var(--accent);color:var(--accent-text);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:var(--radius);border:2px solid var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.note{font-size:.95rem;color:var(--muted);margin-top:18px}
+
+.custom{margin-top:20px;background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:16px;grid-template-columns:1fr auto;align-items:center}
+.custom p{margin:0}
+@media(max-width:700px){.custom{grid-template-columns:1fr}}
+
+/* included */
+.included{display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:0;margin:20px 0 0;list-style:none}
+.included li{padding-left:26px;position:relative}
+.included li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+
+/* add-ons table */
+.table-scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;background:var(--accent-soft)}
+td:last-child{white-space:nowrap;font-weight:600}
+
+/* steps */
+.steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s;padding:0;margin:20px 0 0;list-style:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 22px 66px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:700}
+.steps strong{display:block;margin-bottom:4px}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 20px;margin:0 0 16px;color:var(--muted)}
+
+/* cta */
+.cta{text-align:center;padding:64px 20px;background:var(--accent-soft);border-top:1px solid var(--line)}
+.cta h2{max-width:24ch;margin:0 auto 12px}
+.cta p{max-width:52ch;margin:0 auto 24px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Professional websites for artists, performers, and small businesses</h1>
+    <p class="lead">Pay a one-time build fee, then a simple monthly plan that covers hosting, maintenance, and updates. Agency quality without agency prices.</p>
+  </div>
+</header>
+
+<main>
+<section id="pricing" aria-labelledby="plans-h">
+  <div class="wrap">
+    <h2 id="plans-h">Choose a plan</h2>
+    <div class="plans">
+
+      <article class="plan">
+        <h3>Landing Page</h3>
+        <p class="for">One page with your bio, links, reel, and contact info.</p>
+        <div class="price">
+          <span class="setup">$350 <small>one-time setup</small></span>
+          <span class="monthly">$25 <small>per month</small></span>
+        </div>
+        <ul>
+          <li>Custom design and build-out</li>
+          <li>1 page</li>
+          <li>Custom domain connection</li>
+          <li>Hosting included</li>
+          <li>1 update request per month</li>
+        </ul>
+        <a class="btn" href="#request">Request service</a>
+      </article>
+
+      <article class="plan">
+        <h3>Simple Website</h3>
+        <p class="for">Portfolios and small business sites with up to 5 pages.</p>
+        <div class="price">
+          <span class="setup">$750 <small>one-time setup</small></span>
+          <span class="monthly">$40 <small>per month</small></span>
+        </div>
+        <ul>
+          <li>Custom design and build-out</li>
+          <li>Up to 5 pages</li>
+          <li>Custom domain connection</li>
+          <li>Hosting included</li>
+          <li>2 update requests per month</li>
+        </ul>
+        <a class="btn" href="#request">Request service</a>
+      </article>
+
+      <article class="plan">
+        <h3>Ecomm Support</h3>
+        <p class="for">For artists and shops selling products online.</p>
+        <div class="price">
+          <span class="setup">$900 <small>one-time setup</small></span>
+          <span class="monthly">$75 <small>per month</small></span>
+        </div>
+        <ul>
+          <li>Store setup and configuration</li>
+          <li>Up to 5 pages plus style customization</li>
+          <li>Payment links and third-party connections</li>
+          <li>Custom domain and email connection</li>
+          <li>Up to 10 product changes per month</li>
+          <li>3 update requests per month</li>
+        </ul>
+        <a class="btn" href="#request">Request service</a>
+      </article>
+
+    </div>
+
+    <div class="custom">
+      <div>
+        <h3>Custom Development, from $1,500</h3>
+        <p>Extra pages, embedded media, forms, blogs, API integrations, and web or mobile apps. Priced by project after a short consultation. Hourly support is available for ongoing needs.</p>
+      </div>
+      <a class="btn ghost" href="#request">Book a consultation</a>
+    </div>
+
+    <p class="note">All plans are month-to-month and you can cancel anytime. The setup fee covers your build and is non-refundable once work begins.</p>
+  </div>
+</section>
+
+<section aria-labelledby="inc-h">
+  <div class="wrap">
+    <h2 id="inc-h">Included with every plan</h2>
+    <ul class="included">
+      <li>Secure hosting and uptime monitoring</li>
+      <li>Help connecting your domain and email</li>
+      <li>Mobile-friendly, accessible design</li>
+      <li>Basic SEO setup</li>
+      <li>Updates completed within 3 business days</li>
+      <li>You own your content and domain</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="add-h">
+  <div class="wrap">
+    <h2 id="add-h">Add-ons and extra updates</h2>
+    <p class="muted">Need more than your plan includes? These keep pricing clear.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Add-on</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          <tr><td>Extra update request (quick change)</td><td>$25 each</td></tr>
+          <tr><td>Larger edits</td><td>$40 per hour</td></tr>
+          <tr><td>Additional page</td><td>$75 to $150</td></tr>
+          <tr><td>Priority turnaround (24 to 48 hours)</td><td>$30 per month</td></tr>
+          <tr><td>Logo or brand refresh, forms, booking or media embeds</td><td>Quoted individually</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pay-h">
+  <div class="wrap">
+    <h2 id="pay-h">Split your setup fee</h2>
+    <p class="lead">Not ready to pay the setup fee at once? Spread it over 3 monthly payments at no added cost. Your monthly plan starts when your site launches.</p>
+  </div>
+</section>
+
+<section aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How it works</h2>
+    <ol class="steps">
+      <li><strong>Tell us about your project</strong>Fill out the request form with as much detail as you can.</li>
+      <li><strong>Confirm scope and pricing</strong>You get a clear quote with no surprises before any work starts.</li>
+      <li><strong>Build and launch</strong>You review, request changes, and go live. Your monthly plan keeps everything running.</li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions</h2>
+
+    <details>
+      <summary>Why not just use Shopify or Wix?</summary>
+      <p>Those tools give you a template, but you still have to build, customize, and connect everything yourself, from your domain to third-party services. We handle all of that for you and work with you to get it just right.</p>
+    </details>
+    <details>
+      <summary>Can you customize a site on Shopify, Wix, or another platform?</summary>
+      <p>Yes. A CMS is a prebuilt site, and advanced customization usually needs developer support. Tell us which platform you use in the request form and we will plan the solution with you.</p>
+    </details>
+    <details>
+      <summary>What counts as an update request?</summary>
+      <p>One request is a defined change, such as swapping images, editing text, or adding a link. Larger changes like new sections or redesigns are quoted separately.</p>
+    </details>
+    <details>
+      <summary>How long does a project take?</summary>
+      <p>It depends on the complexity. Landing pages are quickest, and custom web or mobile apps take longer. Having your content, images, and account access ready speeds things up.</p>
+    </details>
+    <details>
+      <summary>What happens if I cancel?</summary>
+      <p>Your site goes offline when your plan ends. If you want to take your site elsewhere, ask about our transfer option before you cancel.</p>
+    </details>
+    <details>
+      <summary>What if I'm not happy with the result?</summary>
+      <p>For custom development, we keep working with you and fine-tune until you are satisfied. Payments are final due to the nature of the work.</p>
+    </details>
+    <details>
+      <summary>Do you offer discounts for students, nonprofits, or emerging artists?</summary>
+      <p>Ask us. We offer limited discounts for qualifying projects.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="cta" id="request">
+  <h2>Ready to get started?</h2>
+  <p>We take on a limited number of new projects each month so every site gets proper attention.</p>
+  <a class="btn" href="#request-form">Request service</a>
+</footer>
+
+</body>
+</html>

@@ -5,10 +5,28 @@ function toggleNav() {
     if (x.className === 'fa fa-bars') {
         x.className = 'fa-regular fa-x';
         y.style.display = 'block';
+        document.getElementById('navToggle').setAttribute('aria-expanded', 'true');
+        document.getElementById('navToggle').setAttribute('aria-label', 'Close menu');
     } else {
         x.className = 'fa fa-bars';
         y.style.display = 'none';
+        document.getElementById('navToggle').setAttribute('aria-expanded', 'false');
+        document.getElementById('navToggle').setAttribute('aria-label', 'Open menu');
     }
+}
+
+function closeMobileNav() {
+    let toggle = document.getElementById('navToggle');
+    let icon = toggle && toggle.querySelector('i');
+    let menu = document.getElementById('mobileNav');
+    if (!toggle || !icon || !menu) {
+        return;
+    }
+
+    icon.className = 'fa fa-bars';
+    menu.style.display = 'none';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
 }
 
 function openModal(e) {
@@ -72,6 +90,7 @@ function openModal(e) {
     })
 }
 function openConsult() {
+    closeMobileNav();
     let modal = document.getElementById('consultModal');
     modal.style.display = 'flex';
     window.addEventListener('keydown', function (event) {
@@ -121,12 +140,7 @@ function openPrivacy() {
     })
 }
 function openDemo() {
-    let x = document.querySelector('#navToggle>i');
-    let y = document.querySelector('#mobileNav');
-    if (x.className === 'fa-regular fa-x') {
-        x.className = 'fa fa-bars';
-        y.style.display = 'none';
-    }
+    closeMobileNav();
     let modal = document.getElementById('demoModal');
     modal.style.display = 'flex';
     window.addEventListener('keydown', function (event) {
